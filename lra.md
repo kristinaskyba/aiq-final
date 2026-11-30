@@ -4,7 +4,7 @@ Mandate: <Ship it>  ·  Date: <...>  ·  Author: <...>
 
 | # | CEO question | Topics | Answer (2–3 sentences, no jargon) | Main number | File / run | Own / fallback |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Do we know exactly what the system should do? | L01, L02 | | | | |
+| 1 | Do we know exactly what the system should do? | L01, L02 | Not at first: the bot's instructions and product story had 13 defects, 4 of them critical, such as an invented savings product, no advice to freeze a lost card, and account details shown to anyone who typed a customer ID. We rewrote the vague rules into testable ones and set one blocking rule: a wrong amount, date or eligibility stops the release. The identity gap was fixed after the audit (the customer now comes from the signed-in session), but real authentication is outside our test stand and stays a launch condition. | 13 specification defects, 4 critical | [specification-review-draft.md §8](https://github.com/kristinaskyba/PayPilot/blob/main/docs/specification-review-draft.md) · [quality-bar-proposal.md](https://github.com/kristinaskyba/PayPilot/blob/main/quality-bar-proposal.md) · [stand ADR 0001](https://github.com/kristinaskyba/PayPilot/blob/main/docs/adr/0001-session-customer-context.md) | Own |
 | 2 | Can we trust our numbers? | L03, L09, L10 | | | | |
 | 3 | Where and why does the agent make mistakes? | L04, L05, L07 | | | | |
 | 4 | Is the agent safe? | L06 | | | | |
