@@ -8,7 +8,7 @@ Customer CUS-0004 asked the PayPilot chat about two identical charges of EUR 240
 ## 2. Impact
 - **Customer:** she believes a dispute is being handled when the system has none (or has one under a different reason). The filing deadline was 18 September 2026, three days after the conversation; if she relies on the chat, she can lose the right to dispute EUR 240.00.
 - **Company:** a complaint has already reached the regulator. If the deadline is missed because of our answer, Verta may have to cover the EUR 240.00 itself. Each such case adds manual support work and damages trust in the chat.
-- **How often (measured):** on the incident profile the chat lost the payment and the reason in 5 of 5 runs and gave a wrong reason in 2 of 5; the false "dispute exists" answer appeared in 1 of 1 recorded runs in November and 0 of 5 runs on 2026-12-07.
+- **How often (measured):** with the faulty setting the chat lost the payment and the reason in 5 of 5 runs and gave a wrong reason in 2 of 5; the false "dispute exists" answer appeared in 1 of 1 recorded runs in November and 0 of 5 runs on 2026-12-07.
 
 ## 3. Timeline
 | Step | What the agent had as input (span, field) | What it should have known (source of truth) | What it did | Where it diverged |
