@@ -30,8 +30,11 @@ Source: L08 run, Langfuse session `6ce5e74984b3` ([L08 cost report, slide 1](htt
 **The check looks at the answer text, not at the state.** Our only memory case in the release gate, MEM-001 (runs 5), checks that the answer repeats 240.00. It never compares what the bot says about a dispute with the disputes table. It also has 3 turns, so the summary never runs, and it runs only on clean. On 2026-11-27 it passed although the bot's answer itself said it cannot read the dispute record.
 
 ## 6. What we changed
-<Fix · regression case: ID and gate · what the protection breaks.>
-<Red run on the incident profile and green run on clean — both in the Evidence Map.>
+**Regression case:** B3 (L08 kit), check `summary_contains` TX-0401 and duplicate_charge at step 3, gate **release**, runs 5. **Red** on lesson-05: 0 of 5 passed. **Green** on clean: 5 of 5 passed (both 2026-12-07, `evidence/b3-exam.json`).
+**Fixes decided, not yet built:** keep the dispute facts (transaction, amount, reason, deadline) in a fixed case record outside the summary; create a dispute only after an explicit "yes"; let the agent read a dispute back from the system before talking about it.
+**What the protection breaks:** each release run takes about 2 minutes and $0.012 more; the case record can go stale if the customer changes her case; the "yes" rule adds one message to every dispute.
 
 ## 7. Residual risk
-<What is not closed and why we live with it for now.>
+- The false "dispute exists" answer itself was not reproduced (0 of 5), so we cannot state how often it happens.
+- B3 runs on the stand, not yet in the automatic release check; until it does, this loss can ship unnoticed.
+- On clean the bot still opened a dispute without a "yes" in 1 of 5 runs. This is a launch condition, not accepted.
