@@ -28,12 +28,14 @@ Numbers about money, dates and eligibility are checked against the bank's own ca
 Every change must pass 36 automatic checks; when we put a known bug back on purpose, they blocked it while all 33 ordinary code tests stayed green. Only the QA Lead may bypass them, with a written record. The release check is bypassed by nobody. AI may explain why a check failed (right in 9 of 10) and draft tests that a person reviews; it may not fix failures itself (wrong in 2 of 7, once by weakening a test) or change tests, thresholds or the release check.
 
 ## Trade-off
-- **What we traded:**
-- **What we deliberately don't do:**
-- **Under what conditions the decision changes:**
+- **What we traded:** speed over catching everything: the AI judge only warns, and checks cost minutes on every change.
+- **What we deliberately don't do:** switch to a model that is cheaper only on paper; let AI make fixes or change tests; shorten chat history earlier to save money.
+- **Under what conditions the decision changes:** to no-go if a dispute is opened without a "yes" after launch; a new AI model or a price-table change means testing again first.
 
 ## What we need from you
-<A decision, a budget or a person — specifically.>
+**Budget for quality infrastructure:** one build machine that runs our own AI judge in the pipeline (price to be quoted by the platform team). It closes condition 3 and runs the consent and incident tests automatically before every weekly release.
 
 ## What remains unmeasured
-<1–3 points.>
+- The bot advising customers to split transfers, or warning them about an investigation.
+- Real login and real customer data.
+- Problems rarer than 1 in 10 chats.
