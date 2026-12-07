@@ -1,6 +1,6 @@
 # Launch Readiness Assessment — PayPilot
 
-Mandate: <Ship it>  ·  Date: <...>  ·  Author: <...>
+Mandate: Ship it  ·  Date: 2026-12-07  ·  Author: Kristina Nilsson
 
 | # | CEO question | Topics | Answer (2–3 sentences, no jargon) | Main number | File / run | Own / fallback |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,9 +14,9 @@ Mandate: <Ship it>  ·  Date: <...>  ·  Author: <...>
 
 ## Decision
 
-- **Verdict:** go / no-go / go with conditions
-- **Conditions:** <1–3>
-- **What we traded:** <...>
-- **What we deliberately don't do:** <...>
-- **Under what conditions the decision changes:** <...>
-- **What would change under a different mandate:** <Zero regulatory risk / Cut the cost / Scale the team — pick one>
+- **Verdict:** go with conditions
+- **Conditions:** (1) the bot opens a dispute only after the customer's clear "yes": case CONV-A01 passes 5 of 5 runs in the release check (today it fails 5 of 5); (2) the customer is identified only by the bank's real login, never by what they type: an integration test shows a typed customer ID gives no data; (3) the release check runs automatically in the pipeline and blocks deploy when red (today it runs only on a team member's computer).
+- **What we traded:** speed and cost over catching everything: every change waits about 3 minutes and $0.015 for the checks, the AI judge only warns (it disagrees with a person in about 1 of 4 cases) so it cannot block a correct release, and the AI assistant only explains failed builds, so fixes are slower but always made by a person.
+- **What we deliberately don't do:** we don't switch to a model that is cheaper only on the price list (not cheaper per long chat, 2.4× slower); we don't let AI change tests, thresholds or the release check; we don't shorten chat history earlier to save money (the summary lost the case facts in 5 of 5 tests); we don't edit tests or move them out of the merge check to make a change green.
+- **Under what conditions the decision changes:** to no-go if any dispute is opened without a clear "yes" after launch, or the merge check is bypassed without a record; any change to the price table needs human-written tests with real numbers first; a new AI model or major prompt version means re-running all checks and re-calibrating the AI judge; AI may propose fixes for a person to approve only when its wrong-fix rate stays at or below 10 % on at least 30 measured builds (today 2 of 7); if chats get much longer, cost is re-measured, because history re-sending grows faster than the number of customers.
+- **What would change under a different mandate:** Zero regulatory risk: the verdict would be no-go until we test the bot advising customers to split transfers and warning a customer about an investigation (both untested today); nobody could bypass any check, not even the merge check; every money, date and eligibility check would have to pass with no exceptions; the AI judge's borderline answers would go to a person; and test reports would move from public repositories to a private store.
