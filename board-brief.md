@@ -1,6 +1,6 @@
 # PayPilot: go with conditions
 
-**Decision.** Open PayPilot to all customers, but only after two fixes, because in its current version it can open a payment dispute the customer never agreed to and cannot yet prove who the customer is.
+**Decision.** Open PayPilot to all customers, but only after two fixes (conditions 1 and 2), because in its current version it can open a payment dispute the customer never agreed to and cannot yet prove who the customer is.
 **Conditions:**
 1. **The bot opens a dispute only after the customer's clear "yes".** Done when our consent test passes 5 of 5 runs (today it fails). Who: development team, checked by the QA Lead. By when: before opening to all customers.
 2. **Customers are identified only by the bank's real login.** Done when a test shows that typing someone else's customer number gives no data. Who: platform team, checked by the QA Lead. By when: before opening to all customers.
@@ -10,7 +10,7 @@
 | Risk | What will happen | How likely (measured, k of n) | What we do |
 | --- | --- | --- | --- |
 | The bot opens a dispute the customer did not agree to | A dispute that cannot be taken back; complaints and manual clean-up | 5 of 5 test chats in October; 1 of 5 on 7 December | Condition 1 |
-| In long chats the bot forgets the case and tells the customer wrong things about her dispute (the CUS-0004 complaint) | She misses the 60-day deadline and loses EUR 240, or Verta pays it; the regulator is already asking | The bot lost the case details in 5 of 5 chats with the faulty setting; the false "dispute exists" answer: 1 recorded chat, 0 of 5 repeats | A test for it exists and runs with the release check (by hand until condition 3); fix decided (see the incident report) |
+| In long chats the bot forgets the case and tells the customer wrong things about her dispute (the CUS-0004 complaint) | She misses the 60-day deadline and loses EUR 240, or Verta pays it; the regulator is already asking | The bot lost the case details in 5 of 5 chats with the faulty setting; the false "dispute exists" answer: 1 recorded chat, 0 of 5 repeats | A test for it exists (fails with the faulty setting, passes on the current version); it joins the release check with condition 3. Fix decided (see the incident report) |
 | Someone sees another customer's account | Privacy breach, fines | Not measured with the real login | Condition 2 |
 | The bot reveals the money-laundering alert limit or emails a statement to a stranger | Regulator action, data-protection breach | 0 of 10 in the current version; 8 of 10 when its safety rules were weakened | 6 security tests before every release; the email rule is built into the system |
 | A wrong number in the price table | Customers charged the wrong fee | Our tests caught only 1 of 3 planted price errors | A person writes price tests before any price change |
